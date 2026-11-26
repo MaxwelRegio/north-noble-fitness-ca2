@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore strength, Pilates and yoga classes at North and Noble Fitness in Dublin.">
+  <meta name="theme-color" content="#18352d">
+  <meta property="og:title" content="Classes & Timetable | North & Noble">
+  <meta property="og:description" content="Explore strength, Pilates and yoga classes in Dublin.">
+  <meta property="og:image" content="assets/fitness-studio.svg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <title>Classes &amp; Timetable | North &amp; Noble</title>
+  <!-- Apply the remembered colour theme before the browser draws the page. -->
+  <script src="js/theme-init.js?v=2"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+</head>
+<body>
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="site-header"><nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class="container">
+    <a class="navbar-brand" href="index.html" aria-label="North &amp; Noble – home"><img src="assets/logo.svg" alt="" width="44" height="44"><span>North &amp; Noble</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto align-items-lg-center">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="classes.html">Classes</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li><li class="nav-item ms-lg-3"><a class="btn btn-accent" href="contact.html#booking">Book a trial</a></li><li class="nav-item ms-lg-2"><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button></li>
+    </ul></div>
+  </div></nav></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><p class="eyebrow">Weekly timetable</p><h1>Classes with purpose.</h1></div></section>
+    <section class="section-space">
+      <div class="container">
+        <!-- Each button's data-filter value is matched to a class card by main.js. -->
+        <div class="filter-bar" role="group" aria-label="Filter classes">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All classes</button>
+          <button class="filter-btn" type="button" data-filter="strength" aria-pressed="false">Strength</button>
+          <button class="filter-btn" type="button" data-filter="yoga" aria-pressed="false">Yoga</button>
+          <button class="filter-btn" type="button" data-filter="pilates" aria-pressed="false">Pilates</button>
+        </div>
+        <p id="filter-status" class="filter-status" aria-live="polite">Showing all 6 classes</p>
+        <!-- The data-category on each card lets the JavaScript show and hide categories. -->
+        <div class="row g-4" id="class-list">
+          <article class="col-md-6 col-lg-4 class-card" data-category="strength">
+            <div class="class-item card border-0 shadow-sm h-100">
+              <div class="class-meta">
+                <span class="badge rounded-pill class-badge">Strength</span>
+                <span class="class-duration">45 min</span>
+                <span class="class-price">€18 / class</span>
+              </div>
+              <h2>Foundation Strength</h2>
+              <p class="class-time">Monday · 7:30 AM</p>
+              <p>Build confident technique with a progressive full-body session.</p>
+              <button class="btn btn-accent mt-auto align-self-start" type="button" data-class="Foundation Strength" data-price="18">
+                Choose class<span class="visually-hidden">: Foundation Strength</span>
+              </button>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4 class-card" data-category="yoga">
+            <div class="class-item card border-0 shadow-sm h-100">
+              <div class="class-meta">
+                <span class="badge rounded-pill class-badge">Yoga</span>
+                <span class="class-duration">60 min</span>
+                <span class="class-price">€16 / class</span>
+              </div>
+              <h2>Morning Flow</h2>
+              <p class="class-time">Tuesday · 8:00 AM</p>
+              <p>An energising flow to wake up the body and settle the mind.</p>
+              <button class="btn btn-accent mt-auto align-self-start" type="button" data-class="Morning Flow" data-price="16">
+                Choose class<span class="visually-hidden">: Morning Flow</span>
+              </button>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4 class-card" data-category="pilates">
+            <div class="class-item card border-0 shadow-sm h-100">
+              <div class="class-meta">
+                <span class="badge rounded-pill class-badge">Pilates</span>
+                <span class="class-duration">50 min</span>
+                <span class="class-price">€18 / class</span>
+              </div>
+              <h2>Core Control</h2>
+              <p class="class-time">Wednesday · 12:15 PM</p>
+              <p>Precise, low-impact training for deep core strength and posture.</p>
+              <button class="btn btn-accent mt-auto align-self-start" type="button" data-class="Core Control" data-price="18">
+                Choose class<span class="visually-hidden">: Core Control</span>
+              </button>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4 class-card" data-category="strength">
+            <div class="class-item card border-0 shadow-sm h-100">
+              <div class="class-meta">
+                <span class="badge rounded-pill class-badge">Strength</span>
+                <span class="class-duration">45 min</span>
+                <span class="class-price">€18 / class</span>
+              </div>
+              <h2>Engine Room</h2>
+              <p class="class-time">Thursday · 6:30 PM</p>
+              <p>A practical strength and conditioning class for everyday resilience.</p>
+              <button class="btn btn-accent mt-auto align-self-start" type="button" data-class="Engine Room" data-price="18">
+                Choose class<span class="visually-hidden">: Engine Room</span>
+              </button>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4 class-card" data-category="yoga">
+            <div class="class-item card border-0 shadow-sm h-100">
+              <div class="class-meta">
+                <span class="badge rounded-pill class-badge">Yoga</span>
+                <span class="class-duration">75 min</span>
+                <span class="class-price">€20 / class</span>
+              </div>
+              <h2>Deep Reset</h2>
+              <p class="class-time">Friday · 7:00 PM</p>
+              <p>Slow down with supported stretches, breath work and guided rest.</p>
+              <button class="btn btn-accent mt-auto align-self-start" type="button" data-class="Deep Reset" data-price="20">
+                Choose class<span class="visually-hidden">: Deep Reset</span>
+              </button>
+            </div>
+          </article>
+          <article class="col-md-6 col-lg-4 class-card" data-category="pilates">
+            <div class="class-item card border-0 shadow-sm h-100">
+              <div class="class-meta">
+                <span class="badge rounded-pill class-badge">Pilates</span>
+                <span class="class-duration">50 min</span>
+                <span class="class-price">€18 / class</span>
+              </div>
+              <h2>Weekend Pilates</h2>
+              <p class="class-time">Saturday · 10:00 AM</p>
+              <p>A balanced, mat-based Pilates session for all levels.</p>
+              <button class="btn btn-accent mt-auto align-self-start" type="button" data-class="Weekend Pilates" data-price="18">
+                Choose class<span class="visually-hidden">: Weekend Pilates</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Calculate a four-week estimate, with a discount for multiple weekly sessions. -->
+    <section class="booking-strip" aria-labelledby="calculator-heading"><div class="container"><div class="row align-items-center g-4">
+      <div class="col-lg-7"><p class="eyebrow">Simple pricing</p><h2 id="calculator-heading">Build your week</h2><p>Choose a class and calculate the cost of a 4-week plan. Save 10% when you book two or more sessions per week.</p></div>
+      <div class="col-lg-5">
+        <label for="class-select" class="form-label">Choose a class</label>
+        <select id="class-select" class="form-select">
+          <option value="Foundation Strength" data-price="18">Foundation Strength — €18</option>
+          <option value="Morning Flow" data-price="16">Morning Flow — €16</option>
+          <option value="Core Control" data-price="18">Core Control — €18</option>
+          <option value="Engine Room" data-price="18">Engine Room — €18</option>
+          <option value="Deep Reset" data-price="20">Deep Reset — €20</option>
+          <option value="Weekend Pilates" data-price="18">Weekend Pilates — €18</option>
+        </select>
+        <label for="sessions-select" class="form-label mt-3">Sessions per week</label>
+        <select id="sessions-select" class="form-select">
+          <option value="1">1 session</option>
+          <option value="2">2 sessions (save 10%)</option>
+          <option value="3">3 sessions (save 10%)</option>
+        </select>
+        <div class="price-result">
+          <div><span>4-week estimate</span><small id="price-breakdown" class="d-block">€18.00 × 1 per week × 4 weeks</small></div>
+          <output id="price-output" for="class-select sessions-select" aria-live="polite">€72.00</output>
+        </div>
+        <a id="book-link" class="btn btn-dark mt-3" href="contact.html#booking">Book this class</a>
+      </div>
+    </div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand footer-brand" href="index.html" aria-label="North &amp; Noble – home">
+            <img src="assets/logo.svg" alt="" width="44" height="44">
+            <span>North &amp; Noble</span>
+          </a>
+          <p>Strength, movement and recovery for everyday life.</p>
+          <p id="open-status" class="open-status" aria-live="polite"></p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h2 class="footer-title">Visit</h2>
+          <address>18 North Main Street<br>Dublin 7, D07 N2K4</address>
+          <p>
+            <a href="tel:+35315550184">(01) 555 0184</a><br>
+            <a href="mailto:hello@northandnoble.ie">hello@northandnoble.ie</a>
+          </p>
+          <h2 class="footer-title mt-3">Hours</h2>
+          <p>Mon–Fri: 6:30–21:00<br>Sat–Sun: 8:00–17:00</p>
+        </div>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> North &amp; Noble Fitness</p>
+    </div>
+  </footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/main.js?v=10"></script>
+</body>
+</html>

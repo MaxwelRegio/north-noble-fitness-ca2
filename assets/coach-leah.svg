@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title">
+  <title id="title">Illustrated portrait of Leah Ryan</title>
+  <rect width="600" height="420" fill="#f4ded0"/>
+  <circle cx="302" cy="191" r="147" fill="#dce8df"/>
+  <path d="M122 420c14-100 82-151 180-151s166 51 180 151z" fill="#18352d"/>
+  <path d="M264 263h76v66h-76z" fill="#e1ae8d"/>
+  <ellipse cx="302" cy="185" rx="86" ry="104" fill="#efbf9c"/>
+  <path d="M214 193c-18-107 22-150 96-150 62 0 102 49 75 157l-12-58c-30-10-49-36-57-61-18 31-48 54-91 67z" fill="#593b32"/>
+  <path d="M237 195c13 9 28 9 41 0m49 0c13 9 28 9 41 0" fill="none" stroke="#18352d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M280 233c14 10 30 10 44 0" fill="none" stroke="#a26754" stroke-width="6" stroke-linecap="round"/>
+  <path d="M266 317h72l42 103H224z" fill="#f29a70"/>
+</svg>

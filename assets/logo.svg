@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">North and Noble monogram</title>
+  <rect width="64" height="64" rx="32" fill="#d8ff45"/>
+  <path d="M18 46V18h5l18 20V18h5v28h-5L23 26v20z" fill="#18352d"/>
+</svg>

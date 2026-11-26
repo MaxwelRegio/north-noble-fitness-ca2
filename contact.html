@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact North and Noble Fitness in Dublin or request a trial class.">
+  <meta name="theme-color" content="#18352d">
+  <meta property="og:title" content="Contact & Booking | North & Noble">
+  <meta property="og:description" content="Contact North & Noble Fitness or request a free trial class.">
+  <meta property="og:image" content="assets/fitness-studio.svg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <title>Contact &amp; Booking | North &amp; Noble</title>
+  <!-- Apply the remembered colour theme before the browser draws the page. -->
+  <script src="js/theme-init.js?v=2"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+</head>
+
+<body>
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="North &amp; Noble – home"><img src="assets/logo.svg"
+            alt="" width="44" height="44"><span>North
+            &amp; Noble</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span
+            class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="classes.html">Classes</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+            <li class="nav-item ms-lg-3"><a class="btn btn-accent" href="#booking">Book a trial</a></li>
+            <li class="nav-item ms-lg-2"><button id="theme-toggle" class="theme-toggle" type="button"
+                aria-pressed="false">Dark mode</button></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Contact us</p>
+        <h1>Start your next move.</h1>
+      </div>
+    </section>
+    <section class="section-space">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <h2>Visit the studio</h2>
+            <address class="contact-detail">18 North Main Street<br>Dublin 7, D07 N2K4</address>
+            <p><strong>Phone</strong><br><a href="tel:+35315550184">(01) 555 0184</a></p>
+            <p><strong>Email</strong><br><a href="mailto:hello@northandnoble.ie">hello@northandnoble.ie</a></p>
+            <h3 class="footer-title mt-4">Hours</h3>
+            <p>Mon–Fri: 6:30–21:00<br>Sat–Sun: 8:00–17:00</p>
+          </div>
+          <div class="col-lg-8" id="booking">
+            <p class="small">Fields marked <span aria-hidden="true">*</span> are required.</p>
+            <!-- MW: JavaScript validates the booking fields and displays inline errors. -->
+            <form id="booking-form" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Full name <span aria-hidden="true">*</span></label>
+                  <input id="name" name="name" type="text" class="form-control" autocomplete="name" required
+                    minlength="2" aria-describedby="name-error">
+                  <small id="name-error" class="error-message"></small>
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email <span aria-hidden="true">*</span></label>
+                  <input id="email" name="email" type="email" class="form-control" autocomplete="email" required
+                    aria-describedby="email-error">
+                  <small id="email-error" class="error-message"></small>
+                </div>
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone <span aria-hidden="true">*</span></label>
+                  <input id="phone" name="phone" type="tel" class="form-control" autocomplete="tel" inputmode="tel"
+                    required aria-describedby="phone-error">
+                  <small id="phone-error" class="error-message"></small>
+                </div>
+                <div class="col-md-6">
+                  <label for="interest" class="form-label">Class interest <span aria-hidden="true">*</span></label>
+                  <select id="interest" name="interest" class="form-select" required aria-describedby="interest-error">
+                    <option value="">Choose a class</option>
+                    <option>Foundation Strength</option>
+                    <option>Morning Flow</option>
+                    <option>Core Control</option>
+                    <option>Engine Room</option>
+                    <option>Deep Reset</option>
+                    <option>Weekend Pilates</option>
+                  </select>
+                  <small id="interest-error" class="error-message"></small>
+                </div>
+                <div class="col-md-6">
+                  <label for="date" class="form-label">Preferred date <span aria-hidden="true">*</span></label>
+                  <input id="date" name="date" type="date" class="form-control" required aria-describedby="date-error">
+                  <small id="date-error" class="error-message"></small>
+                </div>
+                <div class="col-md-6">
+                  <fieldset>
+                    <legend class="form-label">Preferred time</legend>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="time" id="time-am" value="morning" checked>
+                      <label class="form-check-label" for="time-am">Morning</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="time" id="time-pm" value="evening">
+                      <label class="form-check-label" for="time-pm">Evening</label>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-12">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea id="message" name="message" class="form-control" rows="5" maxlength="500"
+                    aria-describedby="message-count"></textarea>
+                  <small id="message-count">0 / 500 characters</small>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="consent" name="consent" required
+                      aria-describedby="consent-error">
+                    <label class="form-check-label" for="consent">
+                      I agree to be contacted about this enquiry. <span aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <small id="consent-error" class="error-message"></small>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-accent" type="submit">Request a trial</button>
+                </div>
+              </div>
+              <div id="form-success" class="form-success" role="status" hidden tabindex="-1"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="navbar-brand footer-brand" href="index.html" aria-label="North &amp; Noble – home">
+            <img src="assets/logo.svg" alt="" width="44" height="44">
+            <span>North &amp; Noble</span>
+          </a>
+          <p>Strength, movement and recovery for everyday life.</p>
+          <p id="open-status" class="open-status" aria-live="polite"></p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="footer-title">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="classes.html">Classes</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h2 class="footer-title">Visit</h2>
+          <address>18 North Main Street<br>Dublin 7, D07 N2K4</address>
+          <p>
+            <a href="tel:+35315550184">(01) 555 0184</a><br>
+            <a href="mailto:hello@northandnoble.ie">hello@northandnoble.ie</a>
+          </p>
+          <h2 class="footer-title mt-3">Hours</h2>
+          <p>Mon–Fri: 6:30–21:00<br>Sat–Sun: 8:00–17:00</p>
+        </div>
+      </div>
+      <p class="copyright">&copy; <span id="year">2026</span> North &amp; Noble Fitness</p>
+    </div>
+  </footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/main.js?v=10"></script>
+</body>
+
+</html>

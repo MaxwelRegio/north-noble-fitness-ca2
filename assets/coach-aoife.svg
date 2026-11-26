@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title">
+  <title id="title">Illustrated portrait of Aoife Chen</title>
+  <rect width="600" height="420" fill="#dce8df"/>
+  <circle cx="302" cy="191" r="147" fill="#f29a70"/>
+  <path d="M122 420c14-100 82-151 180-151s166 51 180 151z" fill="#18352d"/>
+  <path d="M264 263h76v66h-76z" fill="#c77f58"/>
+  <ellipse cx="302" cy="185" rx="88" ry="105" fill="#d89a72"/>
+  <path d="M214 183c-8-94 39-132 101-132 75 0 106 54 84 143-14-20-24-49-25-75-45 23-98 31-160 24z" fill="#18352d"/>
+  <path d="M237 196c13 10 29 10 42 0m47 0c13 10 29 10 42 0" fill="none" stroke="#18352d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M280 233c14 10 30 10 44 0" fill="none" stroke="#8f4f3d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M266 317h72l42 103H224z" fill="#d8ff45"/>
+</svg>
