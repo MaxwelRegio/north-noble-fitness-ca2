@@ -1,0 +1,761 @@
+/* ==========================================================
+   1. Design tokens (colours, fonts, Bootstrap variables) – MW
+   2. Base and typography – MW
+   3. Header and navigation – MW
+   4. Buttons and focus styles – MW
+   5. Home page – MW
+   6. Classes page – MW
+   7. About page – MW
+   8. Contact page and forms – MW
+   9. Footer – MW
+   10. Responsive (tablet, mobile) – MW
+   11. Dark-mode exceptions – MW
+   12. Reduced motion – MW
+   ========================================================== */
+
+/* 1. Design tokens (colours, fonts, Bootstrap variables) – MW */
+:root {
+  --ink: #18352d;
+  --lime: #d8ff45;
+  --lime-hover: #cbed35;
+  --orange: #f29a70;
+  --sand: #d7b59c;
+
+  --bg: #f4f0e6;
+  --surface: #ffffff;
+  --surface-tint: #dce8df;
+  --section-tint: #dce8df;
+  --text: #18352d;
+  --text-muted: #587068;
+  --border: rgba(24, 53, 45, 0.25);
+  --input-border: #98a69f;
+  --error: #9d2d20;
+  --focus: #4d74ff;
+  --hover-bg: rgba(24, 53, 45, 0.08);
+
+  --text-on-ink: #ffffff;
+  --ink-border: rgba(24, 53, 45, 0.35);
+  --border-on-ink: rgba(255, 255, 255, 0.18);
+  --border-on-ink-strong: rgba(255, 255, 255, 0.35);
+  --lime-focus-shadow: rgba(216, 255, 69, 0.7);
+
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-body-font-family: var(--font-body);
+  --bs-border-radius: 1rem;
+  --bs-focus-ring-color: rgba(77, 116, 255, 0.5);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10211c;
+  --surface: #19352d;
+  --surface-tint: #19352d;
+  --section-tint: #10211c;
+  --text: #edf5ef;
+  --text-muted: #b7c7bf;
+  --border: rgba(237, 245, 239, 0.35);
+  --input-border: #71877d;
+  --error: #ff9b8a;
+  --hover-bg: rgba(237, 245, 239, 0.09);
+}
+
+/* 2. Base and typography – MW */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: var(--font-display);
+}
+
+h1 {
+  font-size: clamp(3.2rem, 8vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+a {
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1050;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  font-weight: 800;
+}
+
+/* 3. Header and navigation – MW */
+.site-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  min-height: 82px;
+  --bs-navbar-color: var(--text);
+  --bs-navbar-hover-color: var(--text);
+  --bs-navbar-active-color: var(--text);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.navbar-brand:hover {
+  color: var(--text);
+}
+
+.nav-link {
+  color: var(--text);
+  font-weight: 700;
+  padding: 0.8rem 1rem !important;
+}
+
+.nav-link.active {
+  border-bottom: 3px solid var(--lime);
+}
+
+.theme-toggle {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  font-weight: 800;
+  transition: background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--hover-bg);
+}
+
+/* 4. Buttons and focus styles – MW */
+.btn {
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 800;
+}
+
+.btn-accent {
+  background: var(--lime);
+  border: 1px solid var(--lime);
+  color: var(--ink);
+}
+
+.btn-accent:hover {
+  background: var(--lime-hover);
+  border-color: var(--lime-hover);
+  color: var(--ink);
+}
+
+.btn-outline-light {
+  border-width: 2px;
+}
+
+.btn-dark {
+  background: var(--ink);
+}
+
+.btn-dark:hover,
+.btn-dark:focus-visible {
+  background: #0f241e;
+  border-color: #0f241e;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* 5. Home page – MW */
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  background: var(--ink);
+  color: var(--text-on-ink);
+  padding: 5rem 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+
+.hero-copy {
+  max-width: 590px;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  margin: 2rem 0;
+}
+
+.hero-card {
+  min-height: 430px;
+  background: linear-gradient(145deg, var(--orange), var(--sand));
+  border-radius: 2px 120px 2px 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2.2rem;
+  color: var(--ink);
+}
+
+.hero-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  border-top: 1px solid var(--ink-border);
+  padding: 0.65rem 0;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: 1rem 5rem 1rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.hero-stat strong {
+  font-family: var(--font-display);
+  font-size: 2.7rem;
+}
+
+.section-space {
+  padding: 7rem 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 3.5rem;
+  gap: 2rem;
+}
+
+.text-link {
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 2px solid var(--lime);
+  padding-bottom: 0.35rem;
+}
+
+.service-card {
+  min-height: 290px;
+  background: var(--surface-tint);
+  padding: 2rem;
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover,
+.class-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(24, 53, 45, 0.12) !important;
+}
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  margin-bottom: 2.5rem;
+  font-weight: 800;
+}
+
+.service-card a,
+.text-button {
+  color: var(--text);
+  font-weight: 800;
+}
+
+.promise-section {
+  background: var(--lime);
+  padding: 7rem 0;
+}
+
+.promise-section p:not(.eyebrow) {
+  font-size: 1.15rem;
+}
+
+.testimonial-section {
+  background: var(--surface);
+  color: var(--text);
+  padding: 5.5rem 0;
+}
+
+.testimonial-quote p {
+  max-width: 850px;
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* 6. Classes page – MW */
+.page-hero {
+  background: var(--ink);
+  color: var(--text-on-ink);
+  padding: 6rem 0 5rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-btn {
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font-weight: 800;
+}
+
+.filter-btn.active {
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+
+.filter-status {
+  min-height: 24px;
+  color: var(--text-muted);
+}
+
+.class-item {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text);
+  padding: 2rem;
+  border-top: 5px solid var(--lime);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.class-item h2 {
+  font-size: 2rem;
+  margin: 1.2rem 0;
+}
+
+.class-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.class-price {
+  white-space: nowrap;
+}
+
+.class-badge {
+  background: var(--surface-tint);
+  color: var(--text);
+  padding: 0.55rem 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+.class-duration {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.class-time {
+  font-weight: 800;
+}
+
+.class-card.is-hidden {
+  display: none;
+}
+
+.booking-strip {
+  background: var(--lime);
+  padding: 5rem 0;
+}
+
+.booking-strip h2 {
+  margin-bottom: 1rem;
+}
+
+.price-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.price-result output {
+  font-family: var(--font-display);
+  font-size: 3rem;
+}
+
+.price-result small {
+  display: block;
+  font-size: 0.875rem;
+}
+
+/* 7. About page – MW */
+.lead-copy {
+  font-size: 2rem;
+  line-height: 1.35;
+}
+
+.values-card {
+  background: var(--ink);
+  color: var(--text-on-ink);
+  padding: 2.5rem;
+}
+
+.values-list {
+  margin: 2rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.values-list li {
+  border-top: 1px solid var(--border-on-ink-strong);
+  padding: 1.1rem 0;
+}
+
+.values-list li::marker {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.values-list strong {
+  font-weight: 800;
+}
+
+.coaches-section {
+  background: var(--section-tint);
+  padding: 7rem 0;
+}
+
+.coach-card {
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.coach-card .card-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.coach-card h3 {
+  margin: 0 0 0.6rem;
+}
+
+.coach-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.coach-card .coach-role {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.coach-portrait {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.about-faq {
+  background: var(--bg);
+}
+
+.studio-faq .accordion-item {
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.studio-faq .accordion-item + .accordion-item {
+  margin-top: 0.75rem;
+}
+
+.studio-faq .accordion-button {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.studio-faq .accordion-button:not(.collapsed) {
+  background: var(--surface-tint);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.studio-faq .accordion-button:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 0.2rem var(--lime-focus-shadow);
+}
+
+.studio-faq .accordion-body {
+  line-height: 1.7;
+}
+
+.about-cta {
+  background: var(--lime);
+  color: var(--ink);
+  padding: 5rem 0;
+}
+
+.about-cta .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+/* 8. Contact page and forms – MW */
+.contact-detail {
+  font-size: 1.2rem;
+  margin: 2rem 0;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid var(--input-border);
+  border-radius: 0;
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 0.85rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--text);
+  box-shadow: 0 0 0 0.2rem var(--lime-focus-shadow);
+}
+
+.error-message {
+  display: block;
+  min-height: 20px;
+  color: var(--error);
+  font-weight: 700;
+}
+
+.is-invalid {
+  border-color: var(--error) !important;
+}
+
+.form-success {
+  margin-top: 1.5rem;
+  background: var(--lime);
+  border-left: 5px solid var(--ink);
+  padding: 1.25rem;
+  font-weight: 800;
+}
+
+/* 9. Footer – MW */
+.site-footer {
+  background: var(--ink);
+  color: var(--text-on-ink);
+  padding: 4.5rem 0 1.5rem;
+}
+
+.footer-brand {
+  color: var(--text-on-ink);
+}
+
+.footer-brand:hover {
+  color: var(--lime);
+}
+
+.footer-title {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.copyright {
+  border-top: 1px solid var(--border-on-ink);
+  padding-top: 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.8rem;
+}
+
+address {
+  font-style: normal;
+}
+
+#booking {
+  scroll-margin-top: 6rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links li {
+  margin: 0.35rem 0;
+}
+
+.open-status {
+  display: inline-block;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border-on-ink-strong);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font-weight: 800;
+}
+
+/* 10. Responsive (tablet, mobile) – MW */
+@media (max-width: 991.98px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero-card {
+    min-height: 330px;
+  }
+
+  .navbar-nav {
+    padding: 1rem 0;
+  }
+
+  .nav-link.active {
+    border-bottom: 0;
+    border-left: 3px solid var(--lime);
+    padding-left: 0.75rem !important;
+  }
+
+  .price-result {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-space,
+  .promise-section,
+  .coaches-section {
+    padding: 4.5rem 0;
+  }
+
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .hero-card {
+    min-height: 280px;
+  }
+
+  .hero-stat strong {
+    font-size: 2.2rem;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-hero {
+    padding: 4.5rem 0 3.5rem;
+  }
+
+  .coach-portrait {
+    height: 230px;
+  }
+}
+
+/* 11. Dark-mode exceptions – MW */
+:root[data-theme="dark"] .navbar-toggler {
+  filter: invert(1);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .filter-btn {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .filter-btn.active {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .class-badge {
+  background: #dce8df;
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23edf5ef' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+:root[data-theme="dark"] .studio-faq .accordion-button::after {
+  filter: invert(1) grayscale(1);
+}
+
+/* 12. Reduced motion – MW */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

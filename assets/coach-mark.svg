@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title">
+  <title id="title">Illustrated portrait of Mark Kelly</title>
+  <rect width="600" height="420" fill="#f4f0e6"/>
+  <circle cx="302" cy="191" r="147" fill="#d8ff45"/>
+  <path d="M122 420c14-100 82-151 180-151s166 51 180 151z" fill="#18352d"/>
+  <path d="M264 263h76v66h-76z" fill="#a96c4b"/>
+  <ellipse cx="302" cy="185" rx="88" ry="105" fill="#b87854"/>
+  <path d="M216 167c0-76 39-116 92-116 62 0 91 40 91 111-25-23-44-44-52-70-34 34-77 55-131 75z" fill="#293b36"/>
+  <path d="M237 194c13 9 28 9 41 0m49 0c13 9 28 9 41 0" fill="none" stroke="#18352d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M280 233c14 10 30 10 44 0" fill="none" stroke="#754434" stroke-width="6" stroke-linecap="round"/>
+  <path d="M266 317h72l42 103H224z" fill="#f29a70"/>
+</svg>
