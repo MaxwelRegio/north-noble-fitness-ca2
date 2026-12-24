@@ -719,7 +719,9 @@ address {
   filter: invert(1);
 }
 
-:root[data-theme="dark"] .theme-toggle {
+/* TH aria pressed*/
+:root[data-theme="dark"] .theme-toggle,
+.theme-toggle[aria-pressed="true"] {
   background: var(--lime);
   border-color: var(--lime);
   color: var(--ink);
