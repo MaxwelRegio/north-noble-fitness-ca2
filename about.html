@@ -14,8 +14,9 @@
   <title>About the Studio | North &amp; Noble</title>
   <!-- Apply the remembered colour theme before the browser draws the page. -->
   <script src="js/theme-init.js?v=2"></script>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">  
   <link rel="stylesheet" href="css/styles.css?v=18">
+  <link rel="stylesheet" href="css/features.css">
 </head>
 
 <body>
@@ -86,11 +87,17 @@
               <div class="card-body">
                 <h3 class="card-title">Aoife Chen</h3>
                 <p class="coach-role">Strength coach</p>
-                <p class="card-text">Aoife came to coaching after ten years in competitive rowing, 
-                  and still trains most mornings before the studio opens. 
-                  She specialises in getting beginners comfortable under a barbell, 
-                  breaking each lift down until the movement feels natural. 
-                  Her sessions are patient, technical and quietly demanding.</p>
+                <p class="card-text">Aoife came to coaching after ten years in competitive rowing,
+                  and still trains most mornings before the studio opens.</p>
+                <!-- TGS: Disclosure button reveals the rest of the bio. -->
+                <button class="coach-toggle" type="button" aria-expanded="false" aria-controls="bio-aoife">
+                  Read more<span class="visually-hidden"> about Aoife Chen</span>
+                </button>
+                <div class="coach-bio" id="bio-aoife" hidden>
+                  <p>She specialises in getting beginners comfortable under a barbell,
+                    breaking each lift down until the movement feels natural.
+                    Her sessions are patient, technical and quietly demanding.</p>
+                </div>
               </div>
             </article>
           </div>
@@ -101,11 +108,17 @@
               <div class="card-body">
                 <h3 class="card-title">Mark Kelly</h3>
                 <p class="coach-role">Mobility and yoga coach</p>
-                <p class="card-text">Mark trained as a physiotherapist before moving into full-time coaching, 
-                  and that background shapes how he teaches. 
-                  His classes focus on breath, 
-                  joint range and the unglamorous mobility work that keeps people training for decades. 
-                  He's the one to ask when something aches and you're not sure why.</p>
+                <p class="card-text">Mark trained as a physiotherapist before moving into full-time
+                  coaching, and that background shapes how he teaches.</p>
+                <!-- TGS: Disclosure button reveals the rest of the bio. -->
+                <button class="coach-toggle" type="button" aria-expanded="false" aria-controls="bio-mark">
+                  Read more<span class="visually-hidden"> about Mark Kelly</span>
+                </button>
+                <div class="coach-bio" id="bio-mark" hidden>
+                  <p>His classes focus on breath, joint range and the unglamorous mobility work
+                    that keeps people training for decades. He's the one to ask when something
+                    aches and you're not sure why.</p>
+                </div>
               </div>
             </article>
           </div>
@@ -116,10 +129,17 @@
               <div class="card-body">
                 <h3 class="card-title">Leah Ryan</h3>
                 <p class="coach-role">Pilates coach</p>
-                <p class="card-text">Leah found Pilates while recovering from a back injury and has taught it for eight years since. 
-                  She works on core control, posture and low-impact strength, 
-                  with a particular interest in helping people return to exercise after time away. 
-                  Her classes are calm, precise and suitable for every level.</p>
+                <p class="card-text">Leah found Pilates while recovering from a back injury
+                  and has taught it for eight years since.</p>
+                <!-- TGS: Disclosure button reveals the rest of the bio. -->
+                <button class="coach-toggle" type="button" aria-expanded="false" aria-controls="bio-leah">
+                  Read more<span class="visually-hidden"> about Leah Ryan</span>
+                </button>
+                <div class="coach-bio" id="bio-leah" hidden>
+                  <p>She works on core control, posture and low-impact strength,
+                    with a particular interest in helping people return to exercise after time away.
+                    Her classes are calm, precise and suitable for every level.</p>
+                </div>
               </div>
             </article>
           </div>
@@ -230,6 +250,7 @@
   </footer>
   <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script defer src="js/main.js?v=10"></script>
+  <script defer src="js/features.js?v=1"></script>
 </body>
 
 </html>
