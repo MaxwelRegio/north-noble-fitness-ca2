@@ -307,6 +307,7 @@ a {
 
 .promise-section {
   background: var(--lime);
+  color: var(--ink);
   padding: 7rem 0;
 }
 
@@ -416,6 +417,7 @@ a {
 
 .booking-strip {
   background: var(--lime);
+  color: var(--ink);
   padding: 5rem 0;
 }
 
@@ -594,6 +596,7 @@ a {
 .form-success {
   margin-top: 1.5rem;
   background: var(--lime);
+  color: var(--ink);
   border-left: 5px solid var(--ink);
   padding: 1.25rem;
   font-weight: 800;
