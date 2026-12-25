@@ -1,0 +1,49 @@
+/*Thiago Gomes de Souza
+x26106655
+File for style on:
+- About cards*/
+
+/* TGS: Coach bio disclosure button. Matches the site's lime pill. */
+.coach-toggle {
+  margin-top: 0.75rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--lime);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.coach-toggle:hover {
+  background: var(--lime-hover);
+  border-color: var(--lime-hover);
+}
+
+/* TGS: Chevron reflects the button's aria-expanded state. */
+.coach-toggle::after {
+  content: " \25BC";
+  display: inline-block;
+  font-size: 0.75em;
+  transition: transform 0.2s ease;
+}
+
+.coach-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+/* TGS: Revealed bio panel. */
+.coach-bio {
+  margin-top: 0.75rem;
+}
+
+.coach-bio p {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-toggle::after {
+    transition: none;
+  }
+}
