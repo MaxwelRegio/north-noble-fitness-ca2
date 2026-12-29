@@ -31,31 +31,46 @@ if (themeToggle) {
 }
 
 // MW: Show whether the fictional Dublin studio is open using its published hours.
+// TGS: Recalculated every minute so the live region reflects real changes.
 const openStatus = document.getElementById('open-status');
 if (openStatus) {
-  const dublinNow = new Intl.DateTimeFormat('en-IE', {
-    timeZone: 'Europe/Dublin',
-    weekday: 'short',
-    hour: 'numeric',
-    minute: 'numeric',
-    hourCycle: 'h23'
-  }).formatToParts(new Date());
+  let lastStatus = '';
 
-  const nowParts = {};
-  dublinNow.forEach(function (part) {
-    nowParts[part.type] = part.value;
-  });
+  function getDublinStatus(now) {
+    const parts = new Intl.DateTimeFormat('en-IE', {
+      timeZone: 'Europe/Dublin',
+      weekday: 'short',
+      hour: 'numeric',
+      minute: 'numeric',
+      hourCycle: 'h23'
+    }).formatToParts(now);
 
-  const day = nowParts.weekday;
-  const hour = Number(nowParts.hour);
-  const minute = Number(nowParts.minute);
-  const minutes = (hour * 60) + minute;
-  const weekend = day === 'Sat' || day === 'Sun';
-  const opening = weekend ? (8 * 60) : (6 * 60 + 30);
-  const closing = weekend ? (17 * 60) : (21 * 60);
-  const isOpen = minutes >= opening && minutes < closing;
+    const nowParts = {};
+    parts.forEach(function (part) {
+      nowParts[part.type] = part.value;
+    });
 
-  openStatus.textContent = isOpen ? 'Open now · ' + (weekend ? 'until 17:00' : 'until 21:00') : 'Closed now';
+    const minutes = (Number(nowParts.hour) * 60) + Number(nowParts.minute);
+    const weekend = nowParts.weekday === 'Sat' || nowParts.weekday === 'Sun';
+    const opening = weekend ? (8 * 60) : (6 * 60 + 30);
+    const closing = weekend ? (17 * 60) : (21 * 60);
+
+    if (minutes < opening || minutes >= closing) return 'Closed now';
+    return 'Open now · ' + (weekend ? 'until 17:00' : 'until 21:00');
+  }
+
+  function renderStatus() {
+    const status = getDublinStatus(new Date());
+    // Only write when the text changes, so the live region announces real
+    // transitions instead of repeating itself every minute.
+    if (status !== lastStatus) {
+      lastStatus = status;
+      openStatus.textContent = status;
+    }
+  }
+
+  renderStatus();
+  setInterval(renderStatus, 60000);
 }
 
 // MW: Class filters update visible cards, button state and the live status.
@@ -217,6 +232,7 @@ if (form) {
   }
 
   message.addEventListener('input', updateMessageCount);
+  updateMessageCount(); // TGS: Sync the counter with any text the browser restored
 
   // Stop the normal page submission so the form can show its own validation and confirmation message.
   form.addEventListener('submit', function (event) {
@@ -228,8 +244,9 @@ if (form) {
     const success = document.getElementById('form-success');
     if (valid) {
       success.hidden = false;
-      const preferredTime = form.querySelector('input[name="time"]:checked').value;
-      const timeLabel = preferredTime === 'morning' ? 'morning' : 'evening';
+      // TGS: Guard against no radio being selected, which would throw on .value
+      const preferredTime = form.querySelector('input[name="time"]:checked');
+      const timeLabel = preferredTime && preferredTime.value === 'evening' ? 'evening' : 'morning';
       success.textContent = 'Thank you, ' + fields.name.control.value.trim() + '. Your request for ' +
         fields.interest.control.value + ' on ' + fields.date.control.value + ' in the ' + timeLabel +
         ' has been received. We will be in touch soon.';
